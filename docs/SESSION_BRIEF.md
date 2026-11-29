@@ -94,6 +94,15 @@ market-size numbers.
 
 ## 5. Recently Completed
 
+* **AT-REST API/`lib`/vercel.json re-hunt (2026-11-29 UTC, read-only)** — hunter
+  `bc-ccd2ea96` on product HEAD `9e63dba` (`origin/main` tip `bc2d4dc`
+  docs-only; `git diff 9e63dba..HEAD -- api/ lib/ vercel.json` empty). Full read
+  of all 10 `api/**/*.js` + 6 `lib/**/*.js` + `vercel.json`; re-traced
+  `getChildOrUser`/`resolveChildId`/HMAC webhook/checkout/children/profile/
+  balance/sessions/exams/chat. Live unauth API + anon RPC probes on
+  `gstjvjynkdvqncjyybwm`. **Result: NONE** — no new MEDIUM+ complete attack
+  chains beyond stored findings 1–15. No app code; no deploy; flagged-vulnerability
+  memory not rewritten.
 * **AT-REST frontend/XSS/CSP/SW/CI re-hunt (2026-11-29 UTC, read-only)** — hunter
   `bc-fdbf5f63` on product HEAD `9e63dba` (`origin/main` tip `8b62805` docs-only;
   `git diff 9e63dba..HEAD -- public/ vercel.json .github/ scripts/knowledge-pipeline/*.py`
@@ -461,6 +470,7 @@ recommend archiving as legacy per its reconciliation spec).
 
 | Date       | Action                                                                 | Evidence                                              | Next                                                |
 | ---------- | ---------------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------- |
+| 2026-11-29 | AT-REST-API-5 — read-only API/`lib`/`vercel.json` security re-hunt (hunter `bc-ccd2ea96`) on unchanged product SHA `9e63dba` (`main` tip `bc2d4dc` docs-only). Full read of 10 `api/**/*.js` + 6 `lib/**/*.js` + `vercel.json`; live unauth API + anon RPC probes. **NONE** — no new MEDIUM+ complete chains beyond stored 1–15. Docs-only brief note; no app code; no deploy; no PR. Did not rewrite flagged-vulnerability memory. | `git diff 9e63dba..HEAD -- api/ lib/ vercel.json` empty; live chat/exams 401; webhook no-sig 400; CORS exact `https://zeluu.com`; anon `verify_child_login`/`get_valid_credit_balance` 42501; anon INSERT children/sessions RLS deny; anon `deduct_credit`/`get_credit_balance` invoker fail-closed. | Owner still owns remediations for stored 1–15; next product work unchanged. |
 | 2026-11-29 | AT-REST-FE-2 — read-only frontend/XSS/CSP/SW/CI security re-hunt (hunter `bc-fdbf5f63`) on unchanged product SHA `9e63dba` (`main` tip `8b62805` docs-only). Full sink re-trace of `public/*`, `sw.js`, CSP, knowledge-pipeline workflow+scripts vs finding #4 + reject list; live CSP headers on zeluu.com. **NONE** — no new MEDIUM+ complete chains. Docs-only brief note; no app code; no deploy; no PR. Did not rewrite flagged-vulnerability memory. | `git diff 9e63dba..HEAD -- public/ vercel.json .github/ scripts/knowledge-pipeline/*.py` empty; finding #4 sinks still live at `dashboard.html` n.title/n.body; session subject CHECK-blocked; CI schedule/dispatch only. | Owner still owns remediations for stored finding #4 + the other stored findings; next product work unchanged. |
 | 2026-11-28 | AT-REST-1 — parent full-repo at-rest security re-hunt (hunter `bc-990a26ed`) on unchanged product SHA `9e63dba` (`main` tip `e84bca1` docs-only). Same-run sub-hunts: API/`lib` `bc-85094d30`, SQL/RLS `bc-5be51cce`, frontend `bc-68c484e4`. Parent independently re-traced child-auth, payments webhook, sessions/exams/chat, dashboard sinks, exam submit scoring. **1 NEW MEDIUM already stored as #15** (exam submit scores only client `answers`); no additional MEDIUM+ chains. Docs-only brief note; no app code; no deploy; no PR; no Slack tool. Did not append a duplicate flagged-vulnerability record. | `git diff 9e63dba..HEAD -- api/ lib/ public/ supabase/ vercel.json` empty; finding #15 confirmed at `api/exams.js` handleSubmit `maxScore` loop; SQL/FE sub-hunts NONE beyond stored 1–14. | Owner owns remediation for stored 1–15; next product work unchanged. |
 | 2026-11-28 | AT-REST-API-4 — read-only API/`lib`/`vercel.json` security re-hunt (hunter `bc-85094d30`) on unchanged product SHA `9e63dba` (`main` tip `4f1a78a` docs-only). Full read of 10 `api/**/*.js` + 6 `lib/**/*.js` + `vercel.json`; live unauth API + anon RPC probes. **1 NEW MEDIUM** — exam submit scores only client `answers` (`api/exams.js`), inflating percentage / parent notification. Stored as finding #15 in automation flagged-vulnerability memory. Docs-only brief note; no app code fix; no deploy; no PR. | `git diff 9e63dba..HEAD -- api/ lib/ vercel.json` empty; live chat/exams/children/checkout/create 401; webhook no-sig 400; CORS exact `https://zeluu.com`; anon `verify_child_login`/`set_child_password`/`get_valid_credit_balance` 42501. | Owner owns remediation for new #15 + stored 1–14; next product work unchanged. |
