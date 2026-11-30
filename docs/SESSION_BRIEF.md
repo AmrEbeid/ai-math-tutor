@@ -94,6 +94,17 @@ market-size numbers.
 
 ## 5. Recently Completed
 
+* **AT-REST API/`lib`/vercel.json re-hunt (2026-11-30 UTC, read-only)** — hunter
+  `bc-c2f3a699` on product HEAD `9e63dba` (`origin/main` tip `9d3177f` docs-only;
+  `git diff 9e63dba..HEAD -- api/ lib/ vercel.json` empty). Full read of all 10
+  `api/**/*.js` + 6 `lib/**/*.js` + `vercel.json`; re-traced `getChildOrUser`/
+  `resolveChildId`/HMAC child JWT + webhook verify/checkout PRODUCTS allowlist/
+  children/profile/balance parent-only billing/sessions create+history/exams
+  generate+submit+history/chat ownership+credits+vision. Live unauth: chat/exams/
+  children/checkout/sessions/balance 401; webhook no-sig 400; child-login missing
+  fields 400; CORS exact `https://zeluu.com`. **Result: NONE** — no new MEDIUM+
+  complete attack chains beyond stored findings 1–15. No app code; no deploy;
+  flagged-vulnerability memory not rewritten.
 * **AT-REST frontend/XSS/CSP/SW/CI re-hunt (2026-11-30 UTC, read-only)** — hunter
   `bc-540cc8c9` on product HEAD `9e63dba` (`origin/main` tip `01e9c6f` docs-only;
   `git diff 9e63dba..HEAD -- public/ vercel.json .github/ scripts/knowledge-pipeline/`
@@ -494,6 +505,7 @@ recommend archiving as legacy per its reconciliation spec).
 
 | Date       | Action                                                                 | Evidence                                              | Next                                                |
 | ---------- | ---------------------------------------------------------------------- | ----------------------------------------------------- | --------------------------------------------------- |
+| 2026-11-30 | AT-REST-API-6 — read-only API/`lib`/`vercel.json` security re-hunt (hunter `bc-c2f3a699`) on unchanged product SHA `9e63dba` (`main` tip `9d3177f` docs-only). Full read of 10 `api/**/*.js` + 6 `lib/**/*.js` + `vercel.json`; re-traced auth/IDOR/payment/chat/exams vs stored 1–15 + prior reject list; live unauth API probes. **NONE** — no new MEDIUM+ complete chains. Docs-only brief note; no app code; no deploy; no PR. Did not rewrite flagged-vulnerability memory. | `git diff 9e63dba..HEAD -- api/ lib/ vercel.json` empty; live chat/exams/children/checkout/sessions/balance 401; webhook no-sig 400; child-login 400; CORS exact `https://zeluu.com`. | Owner still owns remediations for stored 1–15; next product work unchanged. |
 | 2026-11-30 | AT-REST-FE-3 — read-only frontend/XSS/CSP/SW/CI security re-hunt (hunter `bc-540cc8c9`) on unchanged product SHA `9e63dba` (`main` tip `01e9c6f` docs-only). Full sink re-trace of `public/*`, `sw.js`, CSP, knowledge-pipeline workflow+scripts vs finding #4 + reject list; live CSP headers on zeluu.com. **NONE** — no new MEDIUM+ complete chains. Docs-only brief note; no app code; no deploy; no PR. Did not rewrite flagged-vulnerability memory. | `git diff 9e63dba..HEAD -- public/ vercel.json .github/ scripts/knowledge-pipeline/` empty; finding #4 sinks still live at `dashboard.html` n.title/n.body (stuck_loop topic / exam weak_topics); session/exam subject CHECK-blocked; CI schedule/dispatch only. | Owner still owns remediations for stored finding #4 + the other stored findings; next product work unchanged. |
 | 2026-11-29 | AT-REST-1 — parent full-repo at-rest security re-hunt (hunter `bc-4999139f`) on unchanged product SHA `9e63dba` (`main` tip `9a23873` docs-only). Same-run sub-hunts: API/`lib` `bc-ccd2ea96`, SQL/RLS `bc-0f490777`, frontend `bc-fdbf5f63`. Parent independently re-traced child-auth, payments webhook, sessions/exams/chat, dashboard sinks, exam submit scoring, child-login rate-limit/XFF. **NONE** — no new MEDIUM+ chains beyond stored 1–15. Docs-only brief note; no app code; no deploy; no PR; no Slack tool. Did not append a duplicate flagged-vulnerability record. | `git diff 9e63dba..HEAD -- api/ lib/ public/ supabase/ vercel.json` empty; live chat/exams/children/checkout 401; webhook no-sig 400; CORS exact `https://zeluu.com`; anon DEFINER RPCs 42501; child-login XFF not spoofable (shared isolate bucket). | Owner still owns remediations for stored 1–15; next product work unchanged. |
 | 2026-11-29 | AT-REST-SQL-2 — read-only SQL/RLS/RPC security re-hunt (hunter `bc-0f490777`) on unchanged product SHA `9e63dba` (`main` tip `6e52a75` docs-only). Full read of 22 `live/*.sql` + root `00N_*` + preflight SQL; last-win RLS/DEFINER/trigger inventory; live anon+auth Mailinator-OTP probes. **NONE** — no new MEDIUM+ complete chains beyond stored SQL set (1–15). Docs-only brief note; no app code; no deploy; no PR. Did not rewrite flagged-vulnerability memory. | `git diff 9e63dba..HEAD -- supabase/` empty; live: dangerous DEFINER EXECUTE 42501; foreign consent `P0001`; child-limit race patched; soft-delete frees slot (#6 ext); sessions cross-tenant `credits_used` 201 (#8); ledger/notif/sub INSERT RLS deny; `enforce_subscription_expiry` 204; knowledge corpus anon-readable. | Owner still owns remediations for stored 1–15; next product work unchanged. |
