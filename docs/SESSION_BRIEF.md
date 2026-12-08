@@ -94,6 +94,21 @@ market-size numbers.
 
 ## 5. Recently Completed
 
+* **AT-REST-API-10 API/`lib`/vercel.json re-hunt (2026-12-08 UTC, read-only)** — hunter
+  `bc-2e5eaecc` on product HEAD `9e63dba` (`origin/main` tip docs-only;
+  `git diff 9e63dba..HEAD -- api/ lib/ vercel.json` empty). Full read of all
+  10 `api/**/*.js` + 6 `lib/**/*.js` + `vercel.json`; re-traced
+  `getChildOrUser`/`resolveChildId`/HMAC child JWT + webhook HMAC/custom_data/
+  checkout PRODUCTS+Origin/children/profile/balance/sessions/exams/chat
+  ownership+credits+vision+RAG. Live unauth: chat/exams/children/checkout/
+  create 401; balance/history/profile GET 401; webhook no-sig 400; child-login
+  missing fields 400 / bad creds 401; CORS exact `https://zeluu.com` (evil
+  Origin still that ACAO). **Result: NONE NEW** — no new MEDIUM+ complete
+  attack chains beyond stored findings 1–15. Top rejects: checkout Origin
+  self/payer-only; JWT missing-exp/alg needs secret; CORS `*` documented+prod
+  exact; in-memory IP RL + unused CHECKOUT limiter; password_hash parent-only
+  `select('*')`. No app code; no deploy; flagged-vulnerability memory not
+  rewritten.
 * **AT-REST-FE-7 frontend/XSS/CSP/SW/CI re-hunt (2026-12-08 UTC, read-only)** — hunter
   `bc-e6827a94` on product HEAD `9e63dba` (`origin/main` tip `df35da9`
   docs-only; `git diff 9e63dba..HEAD -- public/ vercel.json
