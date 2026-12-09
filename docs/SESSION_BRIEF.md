@@ -94,6 +94,22 @@ market-size numbers.
 
 ## 5. Recently Completed
 
+* **AT-REST-1 parent full-repo re-hunt (2026-12-08 PST / 2026-12-09 UTC, read-only)** — parent
+  hunter `bc-38fc92e4` on product HEAD `9e63dba` (`origin/main` tip `e8e692e`
+  docs-only; `git diff 9e63dba..HEAD -- api/ lib/ public/ supabase/ vercel.json`
+  empty). Independently re-read child-auth HMAC, children/profile/checkout,
+  webhook HMAC + custom_data, sessions create/history, exams generate/submit/
+  history, chat ownership/credits/vision, dashboard notification + transcript
+  sinks, exam submit scoring, CI knowledge-pipeline, live TLS. Live unauth
+  `zeluu.com/api/*` + anon RPC/RLS on `gstjvjynkdvqncjyybwm`: chat/exams/
+  children/checkout/sessions 401; webhook no-sig 400 GET 405; CORS exact
+  `https://zeluu.com`; child-login missing 400 / bad creds 401; HSTS
+  `max-age=63072000`; TLS 1.0/1.1 refused, 1.2+1.3 offered (no repo pin);
+  dangerous DEFINER EXECUTE 42501; deduct/balance fail-closed (−1/0);
+  tenant INSERT RLS deny; knowledge_chunks anon teaching text only.
+  **Result: NONE** — no new MEDIUM+ chains beyond stored 1–15. Docs-only
+  brief note; no app code; no deploy; no PR; no Slack tool. Did not rewrite
+  flagged-vulnerability memory.
 * **AT-REST-1 parent full-repo re-hunt (2026-12-07 PST / 2026-12-08 UTC, read-only)** — parent
   hunter `bc-a3089523` on product HEAD `9e63dba` (`origin/main` tip docs-only;
   `git diff 9e63dba..HEAD -- api/ lib/ public/ supabase/ vercel.json` empty).
