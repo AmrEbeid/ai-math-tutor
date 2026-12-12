@@ -94,6 +94,26 @@ market-size numbers.
 
 ## 5. Recently Completed
 
+* **AT-REST-1 parent full-repo re-hunt (2026-12-11 PST / 2026-12-12 UTC, read-only)** — parent
+  hunter `bc-29f4f878-7998-483d-a1b0-20a23e228c64` on product HEAD `9e63dba`
+  (`origin/main` tip `8f6d211` docs-only;
+  `git diff 9e63dba..HEAD -- api/ lib/ public/ supabase/ vercel.json` empty).
+  Independently re-read all 10 `api/**/*.js` + 6 `lib/**/*.js` + `vercel.json`,
+  child-auth HMAC (alg/exp/timing-safe), children/profile/checkout,
+  webhook HMAC + custom_data + overlapping grant keys, sessions
+  create/history, exams generate/submit/history, chat ownership/credits/vision/RAG,
+  dashboard notification + credit-history + transcript sinks, exam submit
+  scoring, CI knowledge-pipeline, live SQL DEFINER/RLS. Live unauth
+  `zeluu.com/api/*` + anon RPC/RLS on `gstjvjynkdvqncjyybwm`. Live: chat/exams/
+  children/checkout/sessions 401; webhook no-sig 400 GET 405; CORS exact
+  `https://zeluu.com`; child-login missing fields 400 / bad creds 401; HSTS
+  `max-age=63072000`; rotating `X-Forwarded-For` did **not** bypass child-login
+  RL (11th attempt 429); dangerous DEFINER EXECUTE 42501; deduct/balance
+  fail-closed (−1/0); tenant INSERT RLS deny; knowledge corpus anon-readable
+  (2083 chunks, already known). **Result: NONE** — no new MEDIUM+ complete
+  attack chains beyond stored findings 1–15. No Slack posting tool on this run.
+  Docs-only brief note; no app code; no deploy; no PR. Did not rewrite
+  flagged-vulnerability memory.
 * **AT-REST-1 parent full-repo re-hunt (2026-12-07 PST / 2026-12-08 UTC, read-only)** — parent
   hunter `bc-a3089523` on product HEAD `9e63dba` (`origin/main` tip docs-only;
   `git diff 9e63dba..HEAD -- api/ lib/ public/ supabase/ vercel.json` empty).
